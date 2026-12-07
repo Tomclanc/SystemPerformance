@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+         xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap uap3 com rescap">
+  <Identity Name="Codex.SystemPerformance" Version="1.0.7.0" ProcessorArchitecture="x64"
+            Publisher="CN=Codex System Performance Preview" />
+  <Properties>
+    <DisplayName>系统性能</DisplayName>
+    <PublisherDisplayName>系统性能</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources><Resource Language="zh-CN" /></Resources>
+  <Applications>
+    <Application Id="App" Executable="SystemPerformance.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="系统性能" Description="处理器、内存、显卡和网络监控"
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="SystemPerformance.exe" Arguments="-RegisterProcessAsComServer"
+                           DisplayName="系统性能小组件">
+              <com:Class Id="E0A58955-8BB6-450D-BDF9-09F3A74C46D8" DisplayName="系统性能小组件" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.widgets" DisplayName="系统性能"
+                             Id="system.performance" PublicFolder="Public">
+            <uap3:Properties>
+              <WidgetProvider>
+                <ProviderIcons><Icon Path="Assets\StoreLogo.png" /></ProviderIcons>
+                <Activation><CreateInstance ClassId="E0A58955-8BB6-450D-BDF9-09F3A74C46D8" /></Activation>
+                <Definitions>
+                  <Definition Id="SystemPerformance" DisplayName="系统性能"
+                              Description="在一张卡片里查看处理器、内存、显卡和网络的最近 60 秒曲线。">
+                    <Capabilities>
+                      <Capability><Size Name="medium" /></Capability>
+                      <Capability><Size Name="large" /></Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons><Icon Path="Assets\StoreLogo.png" /></Icons>
+                      <Screenshots>
+                        <Screenshot Path="Assets\Preview.png" DisplayAltText="系统性能卡片。四个区域展示处理器、内存、显卡和网络曲线。" />
+                      </Screenshots>
+                    </ThemeResources>
+                  </Definition>
+                </Definitions>
+              </WidgetProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities><rescap:Capability Name="runFullTrust" /></Capabilities>
+</Package>

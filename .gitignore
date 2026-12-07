@@ -1,0 +1,14 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+artifacts/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.pfx
+*.p12
+*.cer
+*.key
+*.log
+*.user
